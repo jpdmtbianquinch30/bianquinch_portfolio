@@ -112,7 +112,7 @@ export class Projets {
       links: [
         { label: 'GitHub', url: 'https://github.com/jpdmtbianquinch30/fxlip' },
         { label: 'TikTok', url: 'https://www.tiktok.com/@fxlip_3003' },
-        { label: 'Site', url: 'https://jpdmtbianquinch30.github.io/fxlip/' },
+        { label: 'Visiter le site', url: 'https://jpdmtbianquinch30.github.io/fxlip/' },
       ],
     },
     {
@@ -148,6 +148,12 @@ export class Projets {
     'Informations sur les tarifs et inscriptions',
     'FAQ et espace de contact',
     'Intégration de WhatsApp',
+  ],
+  links: [
+    {
+      label: 'Visiter le site',
+      url: 'https://st-ephrem-musique.vercel.app/',
+    },
   ],
 },
     {
