@@ -1,180 +1,143 @@
-<section class="creations">
-
-  <!-- TITRE -->
-  <div class="creations-title">
-    <h1 class="reveal r2">Créations & Services</h1>
-    <p class="lead reveal r3">
+<section class="page">
+  <header class="page-head">
+    <span class="label" reveal="fade">Créations &amp; Services</span>
+    <h1 class="page-title" reveal="lines">
+      <span class="line"><span>Créations</span></span>
+      <span class="line"><span class="outline">&amp; Services</span></span>
+    </h1>
+    <p class="lead" reveal [revealDelay]="200">
       Sous la marque <strong>FXLIP</strong>, je transforme vos idées en réalités
       digitales — du code propre au pixel parfait, depuis Dakar.
     </p>
-  </div>
+  </header>
 
-  <!-- BLOC 1 — CHIFFRES CLÉS -->
-  <div class="stats-bar reveal r3">
-    <div class="stat">
-      <span class="stat-num">12 000+</span>
-      <span class="stat-label">Abonnés TikTok</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">126 000+</span>
-      <span class="stat-label">Likes</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">3+</span>
-      <span class="stat-label">Années</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">2023</span>
-      <span class="stat-label">Depuis</span>
-    </div>
-  </div>
+  <figure class="band" reveal="clip">
+    <img src="/images/creation.png" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+  </figure>
 
-  <!-- BLOC 2 — GALERIE VISUELLE -->
-  <div class="gallery-section">
-    <span class="eyebrow reveal r3">GALERIE</span>
-    <div class="gallery-grid">
-      <button
-        type="button"
-        class="gallery-item reveal r4"
-        *ngFor="let item of gallery"
-        (click)="open(item)"
-        [style.--img]="!isVideo(item) ? 'url(' + item.src + ')' : null">
-        <video
-          *ngIf="isVideo(item)"
-          #vid
-          class="gallery-video"
-          [src]="item.src"
-          muted
-          loop
-          autoplay
-          playsinline
-          preload="metadata"
-          (loadedmetadata)="vid.muted = true; vid.volume = 0">
-        </video>
-        <span class="gallery-tag">{{ item.category }}</span>
-      </button>
-    </div>
-  </div>
+  <!-- Chiffres clés -->
+  <ul class="stats" reveal>
+    <li><strong [countUp]="12000" countSuffix="+">12 000+</strong><span>Abonnés TikTok</span></li>
+    <li><strong [countUp]="126000" countSuffix="+">126 000+</strong><span>Likes</span></li>
+    <li><strong [countUp]="3" countSuffix="+">3+</strong><span>Années</span></li>
+    <li><strong>2023</strong><span>Depuis</span></li>
+  </ul>
 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" *ngIf="selected" (click)="close()">
-    <button type="button" class="lightbox-close" (click)="close()">✕</button>
-    <video
-      *ngIf="isVideo(selected)"
-      class="lightbox-video"
-      [src]="selected.src"
-      controls
-      autoplay
-      (click)="$event.stopPropagation()">
-    </video>
-    <img
-      *ngIf="!isVideo(selected)"
-      [src]="selected.src"
-      [alt]="selected.alt"
-      (click)="$event.stopPropagation()">
-    <span class="lightbox-caption">{{ selected.alt }}</span>
-  </div>
+  <!-- Galerie -->
+  <div class="block">
+    <h2 class="block-title" reveal>Galerie</h2>
 
-  <!-- BLOC 3 — SERVICES -->
-  <div class="services">
-  <span class="eyebrow reveal r3">SERVICES</span>
-  <div class="services-grid">
-    <div class="service-card reveal r3">
-      <span class="service-num">01</span>
-      <h3>Développement Web</h3>
-      <ul>
-        <li>Sites vitrines</li>
-        <li>E-commerce</li>
-        <li>Landing pages</li>
-        <li>Dashboards</li>
-      </ul>
-      <span class="price">50 000 FCFA+</span>
-    </div>
-    <div class="service-card reveal r4">
-      <span class="service-num">02</span>
-      <h3>Montage Vidéo</h3>
-      <ul>
-        <li>TikTok · Reels</li>
-        <li>YouTube Shorts</li>
-        <li>Vidéos événementielles</li>
-        <li>Transitions</li>
-      </ul>
-      <span class="price">15 000 FCFA+</span>
-    </div>
-    <div class="service-card reveal r4">
-      <span class="service-num">03</span>
-      <h3>Design Graphique</h3>
-      <ul>
-        <li>Logos · Affiches</li>
-        <li>Flyers · Identité</li>
-        <li>Posts réseaux</li>
-        <li>Miniatures YT</li>
-      </ul>
-      <span class="price">10 000 FCFA+</span>
-    </div>
-    <div class="service-card reveal r5">
-      <span class="service-num">04</span>
-      <h3>Documents Pro</h3>
-      <ul>
-        <li>CV · Lettre</li>
-        <li>Portfolio</li>
-        <li>PowerPoint</li>
-        <li>Mise en page</li>
-      </ul>
-      <span class="price">5 000 FCFA+</span>
-    </div>
-  </div>
-</div>
-
-  <!-- BLOC 4 — PACKS -->
-  <div class="packs">
-    <span class="eyebrow reveal r4">PACKS DISPONIBLES</span>
-    <div class="packs-list">
-      <div class="pack reveal r4">
-        <span class="pack-name">Pack Starter</span>
-        <span class="pack-arrow">→</span>
-        <span class="pack-desc">Logo + Affiche + CV</span>
-        <span class="pack-price">35 000 FCFA</span>
-      </div>
-      <div class="pack reveal r4">
-        <span class="pack-name">Pack Business</span>
-        <span class="pack-arrow">→</span>
-        <span class="pack-desc">Logo + Site + Catalogue</span>
-        <span class="pack-price">120 000 FCFA</span>
-      </div>
-      <div class="pack reveal r5">
-        <span class="pack-name">Pack Social Media</span>
-        <span class="pack-arrow">→</span>
-        <span class="pack-desc">Montage TikTok + Reels x4</span>
-        <span class="pack-price">40 000 FCFA</span>
-      </div>
-      <div class="pack reveal r5">
-        <span class="pack-name">Pack Digital</span>
-        <span class="pack-arrow">→</span>
-        <span class="pack-desc">Site + App + Déploiement</span>
-        <span class="pack-price">Sur devis</span>
-      </div>
+    <div class="gallery">
+      @for (item of gallery; track item.src; let i = $index) {
+        <button
+          type="button"
+          class="tile"
+          data-cursor="view"
+          [attr.aria-label]="'Agrandir : ' + item.alt"
+          reveal="scale"
+          [revealDelay]="(i % 3) * 90"
+          (click)="open(item)"
+          (mouseenter)="preview($event, true)"
+          (mouseleave)="preview($event, false)"
+          (focus)="preview($event, true)"
+          (blur)="preview($event, false)">
+          @if (isVideo(item)) {
+            <video
+              #vid
+              class="media"
+              [src]="item.src + '#t=0.1'"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              (loadedmetadata)="vid.muted = true; vid.volume = 0"></video>
+            <span class="play" aria-hidden="true"></span>
+          } @else {
+            <img class="media" [src]="item.src" [alt]="item.alt" loading="lazy" decoding="async">
+          }
+          <span class="cap">
+            <span class="cat">{{ item.category }}</span>
+            <span class="cap-text">{{ item.alt }}</span>
+          </span>
+        </button>
+      }
     </div>
   </div>
 
-  <!-- BLOC 5 — RÉSEAUX FXLIP -->
-  <div class="socials-block reveal r5">
-    <a href="https://www.tiktok.com/@fxlip_3003" target="_blank" rel="noopener" class="social-btn">TikTok @fxlip_3003</a>
-    <a href="https://jpdmtbianquinch30.github.io/fxlip/" target="_blank" rel="noopener" class="social-btn">Site FXLIP</a>
+  <!-- Lightbox -->
+  @if (selected) {
+    <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="selected.alt" (click)="close()">
+      <button type="button" class="lightbox-close" aria-label="Fermer" (click)="close()">✕</button>
+      @if (isVideo(selected)) {
+        <video class="lightbox-media" [src]="selected.src" controls autoplay (click)="$event.stopPropagation()"></video>
+      } @else {
+        <img class="lightbox-media" [src]="selected.src" [alt]="selected.alt" (click)="$event.stopPropagation()">
+      }
+      <span class="lightbox-caption">{{ selected.alt }}</span>
+    </div>
+  }
+
+  <!-- Services -->
+  <div class="block">
+    <h2 class="block-title" reveal>Services</h2>
+    <div class="services">
+      @for (s of services; track s.title; let i = $index) {
+        <article class="service" reveal>
+          <span class="n">0{{ i + 1 }}</span>
+          <h3>{{ s.title }}</h3>
+          <ul>
+            @for (it of s.items; track it) {
+              <li>{{ it }}</li>
+            }
+          </ul>
+          <span class="price">{{ s.price }}</span>
+        </article>
+      }
+    </div>
   </div>
 
-  <!-- BLOC 6 — CTA FINAL -->
-  <div class="final-cta reveal r5">
-    <h2>Tu as un projet en tête ?</h2>
-<div class="cta-buttons">
-  <a routerLink="/contact" class="btn-primary">Me contacter</a>
-  <a href="https://wa.me/221707672792" target="_blank" rel="noopener" class="btn-ghost">WhatsApp</a>
-  <a href="mailto:peoplechoicesn@gmail.com" class="btn-ghost">Email</a>
-</div>
-    <div class="cta-contacts">
+  <!-- Packs -->
+  <div class="block">
+    <h2 class="block-title" reveal>Packs disponibles</h2>
+    <div class="packs">
+      @for (p of packs; track p.name) {
+        <div class="pack" reveal>
+          <span class="pack-name">{{ p.name }}</span>
+          <span class="arrow" aria-hidden="true"></span>
+          <span class="pack-desc">{{ p.desc }}</span>
+          <span class="pack-price">{{ p.price }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Réseaux FXLIP -->
+  <div class="socials" reveal>
+    <a href="https://www.tiktok.com/@fxlip_3003" target="_blank" rel="noopener" class="arrow-link">TikTok &#64;fxlip_3003 <span class="arrow arrow--up" aria-hidden="true"></span></a>
+    <a href="https://jpdmtbianquinch30.github.io/fxlip/" target="_blank" rel="noopener" class="arrow-link">Site FXLIP <span class="arrow arrow--up" aria-hidden="true"></span></a>
+  </div>
+
+  <!-- CTA final -->
+  <div class="final">
+    <h2 class="final-title" reveal="lines">
+      <span class="line"><span>Tu as un projet</span></span>
+      <span class="line"><span class="text-blue">en tête ?</span></span>
+    </h2>
+    <div class="final-cta" reveal [revealDelay]="150">
+      <a routerLink="/contact" class="btn btn--primary">
+        <span class="roll"><span>Me contacter</span><span aria-hidden="true">Me contacter</span></span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a href="https://wa.me/221707672792" target="_blank" rel="noopener" class="btn btn--ghost">
+        <span class="roll"><span>WhatsApp</span><span aria-hidden="true">WhatsApp</span></span>
+      </a>
+      <a href="mailto:peoplechoicesn@gmail.com" class="btn btn--ghost">
+        <span class="roll"><span>Email</span><span aria-hidden="true">Email</span></span>
+      </a>
+    </div>
+    <p class="final-contacts" reveal [revealDelay]="250">
       <span>+221 70 767 27 92</span>
-      <span>peoplechoicesn@gmail.com</span>
-    </div>
+      <span>peoplechoicesn&#64;gmail.com</span>
+    </p>
   </div>
-
 </section>

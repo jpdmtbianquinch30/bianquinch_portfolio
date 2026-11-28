@@ -8,14 +8,16 @@ import { Creations } from './components/creations/creations';
 import { Explorations } from './components/explorations/explorations';
 import { Contact } from './components/contact/contact';
 
+const brand = 'FXLIP · Jean Philippe Diego Bianquinch';
+
 export const routes: Routes = [
   { path: '', redirectTo: 'accueil', pathMatch: 'full' },
-  { path: 'accueil', component: Hero },
-  { path: 'apropos', component: Apropos },
-  { path: 'parcours', component: Parcours },
-  { path: 'experiences', component: Experiences },
-  { path: 'projets', component: Projets },
-  { path: 'creations', component: Creations },
-  { path: 'explorations', component: Explorations },
-  { path: 'contact', component: Contact },
+  { path: 'accueil', component: Hero, title: `${brand} — Développeur Full-Stack` },
+  { path: 'apropos', component: Apropos, title: `À propos — ${brand}` },
+  { path: 'parcours', component: Parcours, title: `Parcours — ${brand}` },
+  { path: 'experiences', component: Experiences, title: `Expériences — ${brand}` },
+  { path: 'projets', component: Projets, title: `Projets — ${brand}` },
+  { path: 'creations', component: Creations, title: `Créations — ${brand}` },
+  { path: 'explorations', component: Explorations, title: `Explorations — ${brand}` },
+  { path: 'contact', component: Contact, title: `Contact — ${brand}` },
 ];

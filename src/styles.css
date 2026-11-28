@@ -1,59 +1,472 @@
 /* ==========================================================
-   Fondations — direction "sombre élégant"
+   FXLIP — Design system
+   Noir dominant · bleu signature · éditorial futuriste
    ========================================================== */
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 :root {
-  /* Fond */
-  --ink: #0E1013;
-  --surface: #14171C;
-  --surface-alt: #191D24;
-
-  /* Bordures — toujours en filet 1px, jamais d'ombre portée */
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  /* Noirs & bleus */
+  --black: #030508;
+  --black-soft: #070b12;
+  --navy: #081426;
+  --blue-deep: #0b1f3a;
+  --blue: #2563ff;
+  --blue-light: #3b82f6;
+  --cyan: #00b7ff;
 
   /* Texte */
-  --text: #ECEDEF;
-  --text-muted: #9BA1AC;
-  --text-faint: #5D6470;
+  --white: #f5f7ff;
+  --gray: #a7b0c2;
+  --gray-dark: #596273;
 
-  /* Accent unique — à réserver aux liens actifs et à un détail par section */
-  --accent: #C9A46B;
-  --accent-dim: rgba(201, 164, 107, 0.14);
+  /* Filets & lueurs */
+  --line: rgba(167, 176, 194, 0.14);
+  --line-strong: rgba(167, 176, 194, 0.3);
+  --line-blue: rgba(59, 130, 246, 0.55);
+  --glow-blue: rgba(37, 99, 255, 0.35);
 
-  /* Typographies */
-  --font-display: 'Fraunces', serif;
-  --font-body: 'Public Sans', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  /* Typographie */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --gutter: clamp(24px, 6vw, 80px);
+  /* Mouvement */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-fast: 0.35s;
+  --transition-medium: 0.8s;
+  --transition-slow: 1.2s;
+
+  /* Mise en page */
+  --gutter: clamp(20px, 5vw, 72px);
+  --max: 1440px;
+  --nav-h: 72px;
 }
 
-html, body {
-  background: var(--ink);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  scroll-behavior: smooth;
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--black);
+  scrollbar-color: var(--blue-deep) var(--black);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--white);
+  font: 400 1rem/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Grain cinématique — presque imperceptible */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+ul {
+  list-style: none;
 }
 
 ::selection {
-  background: var(--accent-dim);
-  color: var(--accent);
+  background: var(--blue);
+  color: var(--white);
 }
 
-a {
-  color: inherit;
+:focus-visible {
+  outline: 2px solid var(--blue-light);
+  outline-offset: 4px;
 }
 
-img {
-  max-width: 100%;
+/* Le contenu routé passe au-dessus de l'ambiance */
+router-outlet + * {
+  position: relative;
+  z-index: 1;
   display: block;
+}
+
+/* ---------- Curseur personnalisé (activé par le composant) ---------- */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [data-cursor] {
+  cursor: none;
+}
+
+/* ==========================================================
+   Typographie
+   ========================================================== */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 0.74rem/1 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--blue-light);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.page-title {
+  font: 600 clamp(2.9rem, 9.4vw, 9rem) / 0.94 var(--font-display);
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--gray);
+  max-width: 52ch;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 247, 255, 0.6);
+}
+
+.text-blue {
+  background: linear-gradient(100deg, var(--blue-light) 10%, var(--cyan) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================
+   Boutons & liens
+   ========================================================== */
+.arrow {
+  display: inline-block;
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--transition-fast) var(--ease-premium);
+}
+.arrow--up {
+  rotate: -45deg;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 1.05em 1.9em;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font: 500 0.95rem/1 var(--font-body);
+  color: var(--white);
+  transition:
+    border-color var(--transition-fast) var(--ease-premium),
+    background var(--transition-fast) var(--ease-premium),
+    box-shadow var(--transition-medium) var(--ease-premium);
+}
+.btn--primary {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+@media (hover: hover) {
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+  .btn--primary:hover {
+    background: var(--blue-light);
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 6px rgba(37, 99, 255, 0.12), 0 14px 44px -12px rgba(37, 99, 255, 0.75);
+  }
+  .btn--ghost:hover {
+    border-color: var(--blue-light);
+    background: rgba(37, 99, 255, 0.08);
+  }
+}
+
+/* Texte qui "roule" au survol : <span class="roll"><span>Texte</span><span aria-hidden="true">Texte</span></span> */
+.roll {
+  display: inline-block;
+  height: 1.3em;
+  line-height: 1.3;
+  overflow: hidden;
+  vertical-align: top;
+}
+.roll > span {
+  display: block;
+  transition: transform 0.6s var(--ease-premium);
+}
+@media (hover: hover) {
+  a:hover .roll > span,
+  button:hover .roll > span {
+    transform: translateY(-100%);
+  }
+}
+
+/* Lien avec soulignement animé + flèche */
+.arrow-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-bottom: 0.4em;
+  font-weight: 500;
+  color: var(--white);
+}
+.arrow-link::before,
+.arrow-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+}
+.arrow-link::before {
+  background: var(--line-strong);
+}
+.arrow-link::after {
+  background: var(--blue-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-premium);
+}
+@media (hover: hover) {
+  .arrow-link:hover::after {
+    transform: scaleX(1);
+  }
+  .arrow-link:hover .arrow:not(.arrow--up) {
+    transform: translateX(4px);
+  }
+  .arrow-link:hover .arrow--up {
+    transform: translate(3px, -3px);
+  }
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.5em 1em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: var(--gray);
+  transition: color var(--transition-fast) var(--ease-premium), border-color var(--transition-fast) var(--ease-premium),
+    background var(--transition-fast) var(--ease-premium);
+}
+@media (hover: hover) {
+  .tag:hover {
+    color: var(--white);
+    border-color: var(--line-blue);
+    background: rgba(37, 99, 255, 0.1);
+  }
+}
+
+/* ==========================================================
+   Mise en page des pages
+   ========================================================== */
+.page {
+  position: relative;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: calc(var(--nav-h) + clamp(48px, 9vw, 128px)) var(--gutter) clamp(72px, 10vw, 150px);
+  overflow-x: clip;
+}
+.page-head {
+  position: relative;
+  display: grid;
+  gap: clamp(20px, 2.4vw, 32px);
+  margin-bottom: clamp(48px, 7vw, 104px);
+}
+
+/* Bande cinématique : image sombre teintée de bleu, parallaxe douce */
+.band {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--black-soft);
+}
+.band img {
+  position: absolute;
+  left: 0;
+  top: -9%;
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+}
+.band::before,
+.band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.band::before {
+  background: var(--blue);
+  mix-blend-mode: color;
+  opacity: 0.55;
+}
+.band::after {
+  background: linear-gradient(180deg, rgba(3, 5, 8, 0.05) 30%, rgba(3, 5, 8, 0.8)),
+    linear-gradient(90deg, rgba(3, 5, 8, 0.55), transparent 50%);
+}
+@media (max-width: 700px) {
+  .band {
+    aspect-ratio: 16 / 10;
+  }
+}
+@supports (animation-timeline: view()) {
+  .band img,
+  .parallax {
+    animation: parallaxShift linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes parallaxShift {
+  from {
+    transform: translateY(6%);
+  }
+  to {
+    transform: translateY(-6%);
+  }
+}
+
+/* ==========================================================
+   Scroll reveal  —  [reveal]  ·  .is-in
+   ========================================================== */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity var(--transition-medium) var(--ease-premium),
+    transform var(--transition-slow) var(--ease-premium),
+    filter var(--transition-slow) var(--ease-premium),
+    clip-path var(--transition-slow) var(--ease-premium);
+  transition-delay: var(--d, 0ms);
+}
+.reveal--up {
+  transform: translateY(70px);
+  filter: blur(10px);
+}
+.reveal--left {
+  transform: translateX(-64px);
+  filter: blur(8px);
+}
+.reveal--right {
+  transform: translateX(64px);
+  filter: blur(8px);
+}
+.reveal--scale {
+  transform: scale(0.94);
+  filter: blur(10px);
+}
+/* 1px visible : un élément entièrement rogné n'est jamais "intersectant" pour l'observateur */
+.reveal--clip {
+  opacity: 1;
+  clip-path: inset(calc(100% - 1px) 0 0 0);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.reveal--clip.is-in {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Titres : chaque ligne monte depuis un masque */
+.reveal--lines {
+  opacity: 1;
+}
+.reveal--lines .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.reveal--lines .line > span {
+  display: inline-block;
+  transform: translateY(112%);
+  transition: transform 1.3s var(--ease-premium);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 120ms);
+}
+.reveal--lines.is-in .line > span {
+  transform: none;
+}
+
+/* Zoom d'image qui se pose */
+.reveal--clip .zoom {
+  transform: scale(1.22);
+  transition: transform 1.8s var(--ease-premium);
+  transition-delay: var(--d, 0ms);
+}
+.reveal--clip.is-in .zoom {
+  transform: none;
+}
+
+/* ==========================================================
+   Accessibilité : moins de mouvement
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .reveal--lines .line > span,
+  .reveal--clip .zoom {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .reveal--clip {
+    clip-path: inset(0 0 0 0) !important;
+  }
+  .band img,
+  .parallax {
+    animation: none !important;
+  }
 }

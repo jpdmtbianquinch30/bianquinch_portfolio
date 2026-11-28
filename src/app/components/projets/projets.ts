@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Reveal } from '../../shared/reveal';
 
 interface ProjectLink {
   label: string;
@@ -15,20 +15,28 @@ interface Project {
   tags: string[];
   features?: string[];
   links?: ProjectLink[];
+  /** Visuel paysage (le reste des visuels est en format affiche portrait) */
+  wide?: boolean;
 }
 
 @Component({
   selector: 'app-projets',
-  imports: [CommonModule],
+  imports: [Reveal],
   templateUrl: './projets.html',
   styleUrl: './projets.css',
 })
 export class Projets {
 
+  /** Premier lien exploitable du projet (les liens indisponibles '#' sont ignorés) */
+  mainUrl(p: Project): string | null {
+    return p.links?.find((l) => l.url && l.url !== '#')?.url ?? null;
+  }
+
   projects: Project[] = [
     {
       title: 'QUINCH',
       image: '/images/projects/quinch.png',
+      wide: true,
       badge: 'En développement',
       badgeType: 'dev',
       desc: 'Application mobile e-commerce pour le marché sénégalais.',

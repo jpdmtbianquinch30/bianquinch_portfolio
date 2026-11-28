@@ -1,101 +1,54 @@
-<section class="explorations">
-  <div class="explorations-grid">
-    <div class="explorations-main">
-      <h1 class="reveal r2">Compétences</h1>
-      <p class="lead reveal r3">
-        Un socle technique large, du back au front, de la base de données au design —
-        et une bonne dose de créativité en plus.
-      </p>
+<section class="page lab">
+  <span class="halo" aria-hidden="true"></span>
 
-      <div class="skill-groups">
-        <div class="skill-card reveal r3">
-          <span class="skill-num">01</span>
-          <h3>Développement</h3>
-          <div class="tags">
-            <span class="tag">Java</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">PHP</span>
-            <span class="tag">Python</span>
-            <span class="tag">C / C++</span>
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">React</span>
-            <span class="tag">Angular</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">Laravel</span>
-            <span class="tag">Blazor</span>
-            <span class="tag">Flutter</span>
-            <span class="tag">JEE</span>
-            <span class="tag">RMI</span>
-            <span class="tag">EJB</span>
-          </div>
-        </div>
+  <!-- Orbites décoratives -->
+  <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true">
+    <circle class="o1" cx="200" cy="200" r="190" />
+    <circle class="o2" cx="200" cy="200" r="140" />
+    <circle class="o3" cx="200" cy="200" r="90" />
+    <circle class="sat" cx="200" cy="10" r="4" />
+  </svg>
 
-        <div class="skill-card reveal r4">
-          <span class="skill-num">02</span>
-          <h3>Bases de données</h3>
-          <div class="tags">
-            <span class="tag">MySQL</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Oracle</span>
-            <span class="tag">SQL Server</span>
-          </div>
-        </div>
+  <header class="page-head">
+    <span class="label" reveal="fade">Explorations</span>
+    <h1 class="page-title" reveal="lines">
+      <span class="line"><span class="text-blue">Compétences</span></span>
+    </h1>
+    <p class="lead" reveal [revealDelay]="200">
+      Un socle technique large, du back au front, de la base de données au design —
+      et une bonne dose de créativité en plus.
+    </p>
+  </header>
 
-        <div class="skill-card reveal r4">
-          <span class="skill-num">03</span>
-          <h3>Conception</h3>
-          <div class="tags">
-            <span class="tag">UML</span>
-            <span class="tag">Merise</span>
-            <span class="tag">Méthodes Agiles</span>
-            <span class="tag">Design Patterns</span>
-            <span class="tag">Principes SOLID</span>
-            <span class="tag">Calcul de Cashflow</span>
-            <span class="tag">Modélisation financière</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal r5">
-          <span class="skill-num">04</span>
-          <h3>Design & Créatif</h3>
-          <div class="tags">
-            <span class="tag">Figma</span>
-            <span class="tag">CapCut</span>
-            <span class="tag">After Effects</span>
-            <span class="tag">Canva</span>
-            <span class="tag">Montage vidéo</span>
-            <span class="tag">Motion design</span>
-            <span class="tag">Identité visuelle</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal r5">
-          <span class="skill-num">05</span>
-          <h3>Outils</h3>
-          <div class="tags">
-            <span class="tag">Git</span>
-            <span class="tag">GitHub</span>
-            <span class="tag">IntelliJ</span>
-            <span class="tag">VS Code</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Tomcat</span>
-            <span class="tag">Maven</span>
-          </div>
-        </div>
-
-      </div>
+  <!-- Bandeau défilant -->
+  <div class="marquee" reveal="fade" aria-hidden="true">
+    <div class="track">
+      @for (t of marquee; track t) {
+        <span>{{ t }}</span>
+      }
+      @for (t of marquee; track t) {
+        <span>{{ t }}</span>
+      }
     </div>
+  </div>
 
-    <div class="explorations-visual reveal r2">
-      <div class="frame">
-        <span class="corner tl"></span>
-        <span class="corner tr"></span>
-        <span class="corner bl"></span>
-        <span class="corner br"></span>
-        <img src="/images/explorer.png" alt="Compétences et outils explorés">
-      </div>
-    </div>
+  <figure class="band" reveal="clip">
+    <img src="/images/explorer.png" alt="Compétences et outils explorés" width="1536" height="1024" loading="lazy" decoding="async">
+  </figure>
+
+  <div class="groups">
+    @for (g of groups; track g.title; let i = $index) {
+      <article class="group" reveal>
+        <div class="group-head">
+          <span class="n">0{{ i + 1 }}</span>
+          <h2>{{ g.title }}</h2>
+        </div>
+        <ul class="cloud">
+          @for (t of g.tags; track t) {
+            <li>{{ t }}</li>
+          }
+        </ul>
+      </article>
+    }
   </div>
 </section>

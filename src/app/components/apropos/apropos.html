@@ -1,23 +1,25 @@
-<section class="apropos">
-  <div class="apropos-grid">
-    <div class="apropos-visual reveal r1">
-      <div class="frame">
-        <img src="/images/profil.jpeg" alt="Bianquinch">
-      </div>
-    </div>
+<section class="page">
+  <header class="page-head">
+    <span class="label" reveal="fade">À propos</span>
+    <h1 class="page-title" reveal="lines">
+      <span class="line"><span>Qui suis-je ?</span></span>
+    </h1>
+  </header>
 
-    <div class="apropos-main">
-      <span class="eyebrow reveal r2">À propos</span>
-      <h1 class="reveal r3">Qui suis-je ?</h1>
+  <div class="layout">
+    <figure class="portrait" reveal="clip">
+      <img class="zoom" src="/images/profil.jpeg" alt="Bianquinch" width="747" height="1136" fetchpriority="high" decoding="async">
+    </figure>
 
-      <p class="bio reveal r4">
-Développeur Full-Stack · Créateur Digital <br>
-
-BAC+4 Génie Logiciel. Je code du backend au frontend, je design
-des interfaces sur Figma, je monte des vidéos sur After Effects,
-et je livre en Freelance ou en équipe avec la méthode SCRUM.
+    <div class="content">
+      <p class="bio-lead" reveal [revealDelay]="100">
+        Développeur Full-Stack · Créateur Digital<br>
+        <span>BAC+4 Génie Logiciel. Je code du backend au frontend, je design
+        des interfaces sur Figma, je monte des vidéos sur After Effects,
+        et je livre en Freelance ou en équipe avec la méthode SCRUM.</span>
       </p>
-      <p class="bio reveal r4">
+
+      <p class="bio" reveal [revealDelay]="180">
         Fondateur de <em>FXLIP</em>, marque de création digitale basée à Dakar,
         je combine technique et créativité pour livrer des projets qui ont de
         l'impact réel. En étant aussi Président de la coalition des jeunes CEB Saint-Benoît
@@ -25,68 +27,75 @@ et je livre en Freelance ou en équipe avec la méthode SCRUM.
         développement africain.
       </p>
 
-      <div class="quick-info reveal r4">
-        <div class="quick-item">
-          <span class="quick-label"><span class="quick-icon">🌍</span>Langues</span>
-          <span class="quick-value">Français</span>
-          <span class="quick-value">Anglais</span>
-          <span class="quick-value">Wolof</span>
+      <!-- Chiffres : uniquement ceux déjà présents dans le portfolio -->
+      <ul class="stats" reveal [revealDelay]="120">
+        <li><strong [countUp]="14000" countSuffix="+">14 000+</strong><span>Abonnés TikTok</span></li>
+        <li><strong [countUp]="126000" countSuffix="+">126 000+</strong><span>Likes</span></li>
+        <li><strong [countUp]="3" countSuffix="+">3+</strong><span>Années · depuis 2023</span></li>
+        <li><strong [countUp]="3">3</strong><span>Langues parlées</span></li>
+      </ul>
+
+      <dl class="quick" reveal [revealDelay]="120">
+        <div>
+          <dt>Langues</dt>
+          <dd>Français · Anglais · Wolof</dd>
         </div>
-        <div class="quick-item">
-          <span class="quick-label"><span class="quick-icon">📍</span>Localisation</span>
-          <span class="quick-value">Dakar, Sénégal</span>
+        <div>
+          <dt>Localisation</dt>
+          <dd>Dakar, Sénégal</dd>
         </div>
-        <div class="quick-item">
-          <span class="quick-label"><span class="quick-icon">✅</span>Disponibilité</span>
-          <span class="quick-value">Remote & Dakar</span>
+        <div>
+          <dt>Disponibilité</dt>
+          <dd>Remote &amp; Dakar</dd>
         </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Stack technique -->
+  <div class="stack">
+    <h2 class="stack-title" reveal>Stack technique</h2>
+
+    <div class="stack-row" reveal>
+      <span class="stack-cat">Backend</span>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Spring MVC</span>
+        <span class="tag">JEE</span>
+        <span class="tag">EJB</span>
+        <span class="tag">RMI</span>
+        <span class="tag">Laravel (PHP)</span>
+        <span class="tag">ASP.NET</span>
       </div>
+    </div>
 
-      <div class="stack reveal r5">
-        <span class="stack-title">Stack technique</span>
+    <div class="stack-row" reveal>
+      <span class="stack-cat">Frontend</span>
+      <div class="tags">
+        <span class="tag">Angular</span>
+        <span class="tag">React</span>
+        <span class="tag">Flutter</span>
+        <span class="tag">HTML/CSS</span>
+      </div>
+    </div>
 
-        <div class="stack-group">
-          <span class="stack-category">Backend</span>
-          <div class="tags">
-            <span class="tag">Java</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">Spring MVC</span>
-            <span class="tag">JEE</span>
-            <span class="tag">EJB</span>
-            <span class="tag">RMI</span>
-            <span class="tag">Laravel (PHP)</span>
-            <span class="tag">ASP.NET</span>
-          </div>
-        </div>
+    <div class="stack-row" reveal>
+      <span class="stack-cat">Base de données</span>
+      <div class="tags">
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Oracle</span>
+      </div>
+    </div>
 
-        <div class="stack-group">
-          <span class="stack-category">Frontend</span>
-          <div class="tags">
-            <span class="tag">Angular</span>
-            <span class="tag">React</span>
-            <span class="tag">Flutter</span>
-            <span class="tag">HTML/CSS</span>
-          </div>
-        </div>
-
-        <div class="stack-group">
-          <span class="stack-category">Base de données</span>
-          <div class="tags">
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Oracle</span>
-          </div>
-        </div>
-
-        <div class="stack-group">
-          <span class="stack-category">Méthodes</span>
-          <div class="tags">
-            <span class="tag">Design Patterns</span>
-            <span class="tag">SOLID</span>
-            <span class="tag">Agile</span>
-            <span class="tag">Gestion de projet</span>
-          </div>
-        </div>
+    <div class="stack-row" reveal>
+      <span class="stack-cat">Méthodes</span>
+      <div class="tags">
+        <span class="tag">Design Patterns</span>
+        <span class="tag">SOLID</span>
+        <span class="tag">Agile</span>
+        <span class="tag">Gestion de projet</span>
       </div>
     </div>
   </div>

@@ -1,97 +1,112 @@
-<section class="experiences">
-  <div class="experiences-grid">
-    <div class="experiences-visual reveal r1">
-      <div class="frame">
-        <img src="/images/experiences.png" alt="Expériences professionnelles">
-      </div>
-    </div>
+<section class="page">
+  <header class="page-head">
+    <span class="label" reveal="fade">Expériences</span>
+    <h1 class="page-title" reveal="lines">
+      <span class="line"><span>Terrain</span></span>
+      <span class="line"><span class="outline">&amp; engagement</span></span>
+    </h1>
+  </header>
 
-    <div class="experiences-main">
-      <span class="eyebrow reveal r2">Expériences</span>
-      <h1 class="reveal r3">Terrain & engagement</h1>
+  <figure class="band" reveal="clip">
+    <img src="/images/experiences.png" alt="Expériences professionnelles" width="1536" height="1024" loading="lazy" decoding="async">
+  </figure>
 
-      <div class="tab-switch reveal r3">
-        <button
-          type="button"
-          class="tab-btn"
-          [class.active]="activeTab() === 'terrain'"
-          (click)="setTab('terrain')">
-          Terrain
-        </button>
-        <button
-          type="button"
-          class="tab-btn"
-          [class.active]="activeTab() === 'engagement'"
-          (click)="setTab('engagement')">
-          Engagement
-        </button>
-      </div>
-
-      @if (activeTab() === 'terrain') {
-        <p class="block-sub reveal r3">Ce que j'ai fait pour gagner de l'expérience professionnelle directe.</p>
-
-        <div class="job-list reveal r4">
-          <div class="job">
-            <div class="job-head">
-              <h3>FXLIP</h3>
-              <span class="job-date">2023 — Présent · Dakar</span>
-            </div>
-            <span class="job-role">Fondateur & Créateur Digital</span>
-            <ul>
-              <li>Création et gestion d'une marque digitale complète</li>
-              <li>Développement web · Design graphique · Montage vidéo</li>
-              <li>14 000+ abonnés TikTok · 126 000+ likes</li>
-              <li>Clients : commerces locaux, associations, particuliers</li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-head">
-              <h3>Outsourcia</h3>
-              <span class="job-date">Mars – Mai 2023 · Casablanca, Maroc</span>
-            </div>
-            <span class="job-role">Agent Support IT / Opérateur de saisie</span>
-            <ul>
-              <li>Saisie et traitement de données informatiques</li>
-              <li>Support technique premier niveau</li>
-              <li>Contrôle qualité des données</li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-head">
-              <h3>Larvotto Call</h3>
-              <span class="job-date">2023 – 2024 · Dakar</span>
-            </div>
-            <span class="job-role">Agent Centre d'Appel</span>
-            <ul>
-              <li>Émission d'appels · Promotion produit IoT</li>
-              <li>Argumentation commerciale</li>
-              <li>Gestion des objections</li>
-            </ul>
-          </div>
-        </div>
-      }
-
-      @if (activeTab() === 'engagement') {
-        <p class="block-sub reveal r3">Ce que je fais par conviction et par goût du collectif.</p>
-
-        <div class="job-list reveal r4">
-          <div class="job">
-            <div class="job-head">
-              <h3>CEB Saint-Benoît l'Africain</h3>
-              <span class="job-date">2026 — Présent · Dakar</span>
-            </div>
-            <span class="job-role">Président Coalition des Jeunes</span>
-            <ul>
-              <li>Direction d'un bureau de 15+ membres</li>
-              <li>Organisation d'événements </li>
-              <li>Soirée thématique · Réunions mensuelles</li>
-              <li>Projet d'investissement & service communautaire </li>
-            </ul>
-          </div>
-        </div>
-      }
-    </div>
+  <div class="tabs" role="tablist" aria-label="Type d'expérience" reveal>
+    <button
+      type="button"
+      role="tab"
+      class="tab"
+      [class.active]="activeTab() === 'terrain'"
+      [attr.aria-selected]="activeTab() === 'terrain'"
+      (click)="setTab('terrain')">
+      Terrain
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="tab"
+      [class.active]="activeTab() === 'engagement'"
+      [attr.aria-selected]="activeTab() === 'engagement'"
+      (click)="setTab('engagement')">
+      Engagement
+    </button>
   </div>
+
+  @if (activeTab() === 'terrain') {
+    <p class="sub" reveal>Ce que j'ai fait pour gagner de l'expérience professionnelle directe.</p>
+
+    <div class="jobs">
+      <article class="job" reveal>
+        <div class="job-head">
+          <h3>FXLIP</h3>
+          <span class="arrow" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta">
+          <span class="job-role">Fondateur &amp; Créateur Digital</span>
+          <span class="job-date">2023 — Présent · Dakar</span>
+        </div>
+        <ul>
+          <li>Création et gestion d'une marque digitale complète</li>
+          <li>Développement web · Design graphique · Montage vidéo</li>
+          <li>14 000+ abonnés TikTok · 126 000+ likes</li>
+          <li>Clients : commerces locaux, associations, particuliers</li>
+        </ul>
+      </article>
+
+      <article class="job" reveal>
+        <div class="job-head">
+          <h3>Outsourcia</h3>
+          <span class="arrow" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta">
+          <span class="job-role">Agent Support IT / Opérateur de saisie</span>
+          <span class="job-date">Mars – Mai 2023 · Casablanca, Maroc</span>
+        </div>
+        <ul>
+          <li>Saisie et traitement de données informatiques</li>
+          <li>Support technique premier niveau</li>
+          <li>Contrôle qualité des données</li>
+        </ul>
+      </article>
+
+      <article class="job" reveal>
+        <div class="job-head">
+          <h3>Larvotto Call</h3>
+          <span class="arrow" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta">
+          <span class="job-role">Agent Centre d'Appel</span>
+          <span class="job-date">2023 – 2024 · Dakar</span>
+        </div>
+        <ul>
+          <li>Émission d'appels · Promotion produit IoT</li>
+          <li>Argumentation commerciale</li>
+          <li>Gestion des objections</li>
+        </ul>
+      </article>
+    </div>
+  }
+
+  @if (activeTab() === 'engagement') {
+    <p class="sub" reveal>Ce que je fais par conviction et par goût du collectif.</p>
+
+    <div class="jobs">
+      <article class="job" reveal>
+        <div class="job-head">
+          <h3>CEB Saint-Benoît l'Africain</h3>
+          <span class="arrow" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta">
+          <span class="job-role">Président Coalition des Jeunes</span>
+          <span class="job-date">2026 — Présent · Dakar</span>
+        </div>
+        <ul>
+          <li>Direction d'un bureau de 15+ membres</li>
+          <li>Organisation d'événements </li>
+          <li>Soirée thématique · Réunions mensuelles</li>
+          <li>Projet d'investissement &amp; service communautaire </li>
+        </ul>
+      </article>
+    </div>
+  }
 </section>

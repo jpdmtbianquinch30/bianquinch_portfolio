@@ -1,56 +1,54 @@
-<section class="parcours">
-  <div class="parcours-grid">
-    <div class="parcours-main">
-      <span class="eyebrow reveal r1">Parcours</span>
-      <h1 class="reveal r2">Mon chemin</h1>
+<section class="page">
+  <header class="page-head">
+    <span class="label" reveal="fade">Parcours</span>
+    <h1 class="page-title" reveal="lines">
+      <span class="line"><span>Mon chemin</span></span>
+    </h1>
+  </header>
 
-      <div class="timeline">
-        <div class="timeline-item reveal r3">
-          <div class="t-marker"><span class="t-num">01</span></div>
-          <div class="t-content">
-            <span class="t-year">2024 — 2026 · En cours</span>
-            <h3>Master 1 Génie Logiciel</h3>
-            <p>Institut Supérieur d'Informatique (ISI), Dakar</p>
-            <span class="t-meta">Modules clés — Spring Boot · JEE · EJB · RMI · Design Patterns · SOLID · Blazor · Angular · Architecture logicielle</span>
-          </div>
-        </div>
+  <div class="layout">
+    <figure class="visual" reveal="clip">
+      <img class="zoom" src="/images/parcours.png" alt="Parcours" width="1023" height="1537" loading="lazy" decoding="async">
+    </figure>
 
-        <div class="timeline-item reveal r4">
-          <div class="t-marker"><span class="t-num">02</span></div>
-          <div class="t-content">
-            <span class="t-year">2024 — 2025</span>
-            <h3>Licence professionnelle Génie Logiciel</h3>
-            <p>Institut Supérieur d'Informatique (ISI), Dakar</p>
-            <span class="t-meta">Modules clés — Java · Bases de données · UML · Merise · Développement web · Gestion de projet</span>
-          </div>
-        </div>
+    <div class="timeline" #timeline>
+      <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>
 
-        <div class="timeline-item reveal r5">
-          <div class="t-marker"><span class="t-num">03</span></div>
-          <div class="t-content">
-            <span class="t-year">2022 — 2024</span>
-            <h3>Licence 2 Administration et Gestion de l'Informatique</h3>
-            <p>MIAGE Casablanca, Maroc</p>
-            <span class="t-meta">Formation complète en informatique de gestion — Java · PHP · JavaScript · SQL</span>
-          </div>
-        </div>
+      <article class="step" reveal="right">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="num">01</span>
+        <span class="year">2024 — 2026 · En cours</span>
+        <h3>Master 1 Génie Logiciel</h3>
+        <p class="place">Institut Supérieur d'Informatique (ISI), Dakar</p>
+        <p class="meta">Modules clés — Spring Boot · JEE · EJB · RMI · Design Patterns · SOLID · Blazor · Angular · Architecture logicielle</p>
+      </article>
 
-        <div class="timeline-item reveal r6">
-          <div class="t-marker"><span class="t-num">04</span></div>
-          <div class="t-content">
-            <span class="t-year">2022</span>
-            <h3>Baccalauréat</h3>
-            <p>Excellence, Dakar</p>
-            <span class="t-meta">Mention obtenue · Première promotion à intégrer l'ISI</span>
-          </div>
-        </div>
-      </div>
-    </div>
+      <article class="step" reveal="right">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="num">02</span>
+        <span class="year">2024 — 2025</span>
+        <h3>Licence professionnelle Génie Logiciel</h3>
+        <p class="place">Institut Supérieur d'Informatique (ISI), Dakar</p>
+        <p class="meta">Modules clés — Java · Bases de données · UML · Merise · Développement web · Gestion de projet</p>
+      </article>
 
-    <div class="parcours-visual reveal r2">
-      <div class="frame">
-        <img src="/images/parcours.png" alt="Parcours">
-      </div>
+      <article class="step" reveal="right">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="num">03</span>
+        <span class="year">2022 — 2024</span>
+        <h3>Licence 2 Administration et Gestion de l'Informatique</h3>
+        <p class="place">MIAGE Casablanca, Maroc</p>
+        <p class="meta">Formation complète en informatique de gestion — Java · PHP · JavaScript · SQL</p>
+      </article>
+
+      <article class="step" reveal="right">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="num">04</span>
+        <span class="year">2022</span>
+        <h3>Baccalauréat</h3>
+        <p class="place">Excellence, Dakar</p>
+        <p class="meta">Mention obtenue · Première promotion à intégrer l'ISI</p>
+      </article>
     </div>
   </div>
 </section>

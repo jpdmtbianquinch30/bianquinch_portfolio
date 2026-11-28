@@ -1,40 +1,82 @@
-<section class="projets">
-  <div class="projets-head">
-    <h1 class="reveal r2">Ce que j'ai construit</h1>
-    <p class="lead reveal r3">
+<section class="page projets">
+  <span class="halo" aria-hidden="true"></span>
+  <span class="ghost" aria-hidden="true">Work</span>
+
+  <header class="page-head">
+    <span class="label" reveal="fade">Projets</span>
+    <h1 class="page-title" reveal="lines">
+      <span class="line"><span>Ce que</span></span>
+      <span class="line"><span class="outline">j'ai construit</span></span>
+    </h1>
+    <p class="lead" reveal [revealDelay]="200">
       Applications web, mobiles et académiques — du prototype à la mise en production,
       avec le code source pour la plupart sur GitHub.
     </p>
+  </header>
+
+  <figure class="band" reveal="clip">
+    <img src="/images/Projets.png" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+  </figure>
+
+  <div class="list">
+    @for (p of projects; track p.title; let i = $index) {
+      <article class="project" [class.wide]="p.wide">
+        <a
+          class="media"
+          target="_blank"
+          rel="noopener"
+          [attr.href]="mainUrl(p)"
+          [attr.data-cursor]="mainUrl(p) ? 'view' : null"
+          [attr.aria-label]="'Voir le projet ' + p.title">
+          <span class="panel" reveal="clip"><span class="glow"></span></span>
+          <span class="poster" reveal="up" [revealDelay]="180">
+            <span class="drift parallax">
+              <img [src]="p.image" [alt]="'Visuel du projet ' + p.title" loading="lazy" decoding="async">
+            </span>
+          </span>
+          <span class="veil"></span>
+          <span class="view">View project <span class="arrow arrow--up" aria-hidden="true"></span></span>
+        </a>
+
+        <div class="info">
+          <span class="idx outline" reveal="fade">{{ i < 9 ? '0' : '' }}{{ i + 1 }}</span>
+          <span class="badge" [attr.data-type]="p.badgeType" reveal [revealDelay]="60"><i></i>{{ p.badge }}</span>
+          <h2 reveal [revealDelay]="120">{{ p.title }}</h2>
+          <p class="desc" reveal [revealDelay]="180">{{ p.desc }}</p>
+
+          <ul class="tags" reveal [revealDelay]="240">
+            @for (t of p.tags; track t) {
+              <li class="tag">{{ t }}</li>
+            }
+          </ul>
+
+          @if (p.features?.length) {
+            <ul class="features" reveal [revealDelay]="300">
+              @for (f of p.features; track f) {
+                <li>{{ f }}</li>
+              }
+            </ul>
+          }
+
+          @if (p.links?.length) {
+            <div class="links" reveal [revealDelay]="360">
+              @for (l of p.links; track l.label) {
+                @if (l.url === '#') {
+                  <span class="off">{{ l.label }}</span>
+                } @else {
+                  <a class="arrow-link" [href]="l.url" target="_blank" rel="noopener">
+                    {{ l.label }} <span class="arrow arrow--up" aria-hidden="true"></span>
+                  </a>
+                }
+              }
+            </div>
+          }
+        </div>
+      </article>
+    }
   </div>
 
-  <div class="projets-grid">
-    <article
-      class="card reveal r4"
-      *ngFor="let p of projects"
-      [style.--img]="'url(' + p.image + ')'">
-
-      <span class="badge" [ngClass]="p.badgeType">{{ p.badge }}</span>
-
-      <div class="card-content">
-        <h3>{{ p.title }}</h3>
-        <p class="desc">{{ p.desc }}</p>
-
-        <div class="stack">
-          <span class="chip" *ngFor="let t of p.tags">{{ t }}</span>
-        </div>
-
-        <ul class="features" *ngIf="p.features?.length">
-          <li *ngFor="let f of p.features">{{ f }}</li>
-        </ul>
-
-        <div class="card-links" *ngIf="p.links?.length">
-          <a *ngFor="let l of p.links" [href]="l.url" target="_blank" rel="noopener">{{ l.label }} ↗</a>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <a href="https://github.com/jpdmtbianquinch30" target="_blank" rel="noopener" class="see-all reveal r5">
-    Voir tous mes repos sur GitHub ↗
+  <a href="https://github.com/jpdmtbianquinch30" target="_blank" rel="noopener" class="all arrow-link" reveal>
+    Voir tous mes repos sur GitHub <span class="arrow arrow--up" aria-hidden="true"></span>
   </a>
 </section>

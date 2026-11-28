@@ -1,48 +1,211 @@
 <section class="hero">
-  <div class="hero-grid">
-    <div class="hero-main">
-      <span class="role reveal r1">Développeur Full-Stack · Créateur Digital · Fondateur FXLIP 🇸🇳</span>
+  <!-- Fond : réseau lumineux teinté de bleu, halo, grille discrète -->
+  <div class="bg" aria-hidden="true">
+    <div class="net"><img src="/images/hero-visual-futuriste.png" alt="" decoding="async"></div>
+    <span class="halo"></span>
+    <span class="grid"></span>
+  </div>
 
-      <h1 class="reveal r2">Jean Philippe Diego <em>Bianquinch</em></h1>
+  <div class="inner">
+    <div class="main">
+      <p class="intro hi" style="--i: 0">
+        <span class="name">Jean Philippe Diego Bianquinch</span>
+        <span class="role">Développeur Full-Stack · Créateur Digital · Fondateur FXLIP 🇸🇳</span>
+      </p>
 
-      <p class="tagline reveal r3">Vos idées. Ma création. Votre réussite.</p>
+      <h1 class="title">
+        <span class="hl"><span class="hi" style="--i: 1">Vos idées.</span></span>
+        <span class="hl"><span class="hi outline" style="--i: 2">Ma création.</span></span>
+        <span class="hl"><span class="hi text-blue" style="--i: 3">Votre réussite.</span></span>
+      </h1>
 
-      <p class="subdesc reveal r4">
-         Titulaire d'un BAC +4 en Génie Logiciel, je construis des
+      <p class="desc hi" style="--i: 4">
+        Titulaire d'un BAC +4 en Génie Logiciel, je construis des
         applications web robustes et des expériences visuelles percutantes —
         du code propre au pixel parfait.
       </p>
 
-      <div class="hero-cta reveal r4">
-        <a routerLink="/projets" class="btn-primary">Voir mes projets</a>
-        <a routerLink="/contact" class="btn-ghost">Me contacter</a>
-        <a href="/cv/cv mise a jour.pdf" download class="btn-text">Télécharger mon CV</a>
-      </div>
-
-      <div class="info-bar reveal r5">
-        <div class="info-item">
-          <span class="info-label">Statut</span>
-          <span class="info-value">Full-Stack BAC +4</span>
-        </div>
-        <div class="info-item">
-          <span class="info-label">Spécialités</span>
-          <span class="info-value">Java · Laravel · Angular</span>
-        </div>
-        <div class="info-item">
-          <span class="info-label">Basé à</span>
-          <span class="info-value">Dakar, Sénégal</span>
-        </div>
-        <div class="info-item">
-          <span class="info-label">Audience</span>
-          <span class="info-value">14 000+ TikTok</span>
-        </div>
+      <div class="cta hi" style="--i: 5">
+        <a routerLink="/projets" class="btn btn--primary">
+          <span class="roll"><span>Voir mes projets</span><span aria-hidden="true">Voir mes projets</span></span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+        <a routerLink="/contact" class="btn btn--ghost">
+          <span class="roll"><span>Me contacter</span><span aria-hidden="true">Me contacter</span></span>
+        </a>
+        <a href="/cv/cv mise a jour.pdf" download class="arrow-link">
+          Télécharger mon CV <span class="arrow arrow--up" aria-hidden="true"></span>
+        </a>
       </div>
     </div>
 
-    <div class="hero-visual reveal r6">
-      <div class="frame">
-        <img src="/images/hero-visual.png" alt="Jean Philippe Diego Bianquinch">
+    <div class="visual hi" style="--i: 3">
+      <div class="float">
+        <figure class="frame">
+          <img src="/images/hero-visual.png" alt="Jean Philippe Diego Bianquinch" fetchpriority="high" decoding="async">
+        </figure>
       </div>
     </div>
   </div>
+
+  <dl class="facts hi" style="--i: 6">
+    <div class="fact">
+      <dt>Statut</dt>
+      <dd>Full-Stack BAC +4</dd>
+    </div>
+    <div class="fact">
+      <dt>Spécialités</dt>
+      <dd>Java · Laravel · Angular</dd>
+    </div>
+    <div class="fact">
+      <dt>Basé à</dt>
+      <dd>Dakar, Sénégal</dd>
+    </div>
+    <div class="fact">
+      <dt>Audience</dt>
+      <dd>14 000+ TikTok</dd>
+    </div>
+  </dl>
 </section>
+
+<div class="home">
+
+  <!-- Bandeau technologies -->
+  <div class="marquee" reveal="fade" aria-hidden="true">
+    <div class="track">
+      @for (t of stack; track t) {
+        <span>{{ t }}</span>
+      }
+      @for (t of stack; track t) {
+        <span>{{ t }}</span>
+      }
+    </div>
+  </div>
+
+  <!-- À propos : aperçu -->
+  <section class="block intro-block">
+    <span class="label" reveal="fade">À propos</span>
+    <div class="intro-grid">
+      <h2 class="big" reveal="lines">
+        <span class="line"><span>Développeur Full&#8209;Stack</span></span>
+        <span class="line"><span class="outline">&amp; Créateur Digital.</span></span>
+      </h2>
+      <div class="intro-text" reveal [revealDelay]="150">
+        <p>
+          BAC+4 Génie Logiciel. Je code du backend au frontend, je design des interfaces sur Figma,
+          je monte des vidéos sur After Effects, et je livre en Freelance ou en équipe avec la méthode SCRUM.
+        </p>
+        <p>
+          Fondateur de <em>FXLIP</em>, marque de création digitale basée à Dakar, et Président de la coalition
+          des jeunes CEB Saint-Benoît l'Africain.
+        </p>
+        <a routerLink="/apropos" class="arrow-link">En savoir plus <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+
+    <ul class="stats" reveal>
+      <li><strong [countUp]="14000" countSuffix="+">14 000+</strong><span>Abonnés TikTok</span></li>
+      <li><strong [countUp]="126000" countSuffix="+">126 000+</strong><span>Likes</span></li>
+      <li><strong [countUp]="3" countSuffix="+">3+</strong><span>Années · depuis 2023</span></li>
+      <li><strong [countUp]="3">3</strong><span>Langues parlées</span></li>
+    </ul>
+  </section>
+
+  <!-- Projets en vedette -->
+  <section class="block">
+    <div class="block-head">
+      <div>
+        <span class="label" reveal="fade">Projets</span>
+        <h2 class="big" reveal="lines"><span class="line"><span>Ce que j'ai construit</span></span></h2>
+      </div>
+      <a routerLink="/projets" class="arrow-link" reveal>Tous les projets <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+
+    <div class="featured">
+      @for (p of featured; track p.title; let i = $index) {
+        <a routerLink="/projets" class="card" data-cursor="view" [attr.aria-label]="'Voir le projet ' + p.title" reveal [revealDelay]="i * 120">
+          <span class="panel">
+            <img [src]="p.image" [alt]="'Visuel du projet ' + p.title" [class.wide]="p.wide" loading="lazy" decoding="async">
+          </span>
+          <span class="card-title">{{ p.title }}</span>
+          <span class="card-desc">{{ p.desc }}</span>
+          <span class="card-tags">
+            @for (t of p.tags; track t) {
+              <span class="tag">{{ t }}</span>
+            }
+          </span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <!-- Ce que je fais -->
+  <section class="block">
+    <div class="block-head">
+      <div>
+        <span class="label" reveal="fade">Services</span>
+        <h2 class="big" reveal="lines"><span class="line"><span>Ce que je fais</span></span></h2>
+      </div>
+      <a routerLink="/creations" class="arrow-link" reveal>Créations &amp; tarifs <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+
+    <div class="rows">
+      @for (s of services; track s.title; let i = $index) {
+        <a routerLink="/creations" class="row" reveal>
+          <span class="n">0{{ i + 1 }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.items }}</p>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <!-- Parcours & engagements -->
+  <section class="block">
+    <div class="block-head">
+      <div>
+        <span class="label" reveal="fade">Parcours</span>
+        <h2 class="big" reveal="lines"><span class="line"><span>Formation &amp; engagement</span></span></h2>
+      </div>
+    </div>
+
+    <div class="rows">
+      <a routerLink="/parcours" class="row" reveal>
+        <span class="n">2024 — 2026</span>
+        <h3>Master 1 Génie Logiciel</h3>
+        <p>Institut Supérieur d'Informatique (ISI), Dakar · En cours</p>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a routerLink="/experiences" class="row" reveal>
+        <span class="n">2023 — Présent</span>
+        <h3>Fondateur · FXLIP</h3>
+        <p>Marque digitale : développement web, design graphique, montage vidéo</p>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a routerLink="/experiences" class="row" reveal>
+        <span class="n">2026 — Présent</span>
+        <h3>Président · CEB Saint-Benoît l'Africain</h3>
+        <p>Coalition des Jeunes · bureau de 15+ membres</p>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Appel final -->
+  <section class="block final">
+    <h2 class="final-title" reveal="lines">
+      <span class="line"><span>Un projet en tête ?</span></span>
+      <span class="line"><span class="text-blue">Travaillons ensemble.</span></span>
+    </h2>
+    <div class="final-cta" reveal [revealDelay]="150">
+      <a routerLink="/contact" class="btn btn--primary">
+        <span class="roll"><span>Me contacter</span><span aria-hidden="true">Me contacter</span></span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a href="/cv/cv mise a jour.pdf" download class="btn btn--ghost">
+        <span class="roll"><span>Télécharger mon CV</span><span aria-hidden="true">Télécharger mon CV</span></span>
+      </a>
+    </div>
+  </section>
+</div>
