@@ -152,7 +152,7 @@ export class Projets {
   links: [
     {
       label: 'Visiter le site',
-      url: 'https://st-ephrem-musique.vercel.app/',
+      url: 'https://st-ephrem.vercel.app/',
     },
   ],
 },
