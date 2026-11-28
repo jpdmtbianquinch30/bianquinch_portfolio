@@ -116,6 +116,26 @@ export class Projets {
       ],
     },
     {
+  title: 'PASSY Boutique',
+  image: '/images/projects/passy.png',
+  badge: 'Live',
+  badgeType: 'live',
+  desc: 'Boutique e-commerce dédiée à la mode, aux vêtements traditionnels et aux soins capillaires.',
+  tags: ['E-commerce', 'Responsive', 'WhatsApp'],
+  features: [
+    'Catalogue organisé par catégories',
+    'Panier et récapitulatif de commande',
+    'Commandes transmises via WhatsApp',
+    'Choix du mode de paiement : Wave, Orange Money ou livraison',
+  ],
+  links: [
+    {
+      label: 'Visiter la boutique',
+      url: 'https://passy-boutique.vercel.app/',
+    },
+  ],
+},
+    {
       title: 'Application Cashflow',
       image: '/images/projects/cashflow.png',
       badge: 'Terminé',
