@@ -156,6 +156,33 @@ export class Projets {
     },
   ],
 },
+{
+  title: 'NOEFORMS',
+  image: '/images/projects/noeforms.png',
+  badge: 'Live',
+  badgeType: 'live',
+  desc: 'Carnet numérique de formules mathématiques permettant aux élèves et étudiants de créer, organiser et retrouver leurs formules.',
+  tags: ['HTML', 'CSS', 'JavaScript', 'KaTeX', 'LaTeX'],
+  features: [
+    'Création, modification et suppression de formules',
+    'Écriture LaTeX avec aperçu en temps réel',
+    'Organisation par catégories et favoris',
+    'Recherche rapide de formules',
+    'Sauvegarde locale automatique (localStorage)',
+    'Importation et exportation au format JSON',
+    'Utilisation hors ligne sans installation',
+  ],
+  links: [
+    {
+      label: 'Visiter NOEFORMS',
+      url: 'https://noeforms.vercel.app/',
+    },
+    {
+      label: 'GitHub',
+      url: 'https://github.com/jpdmtbianquinch30/noeforms',
+    },
+  ],
+},
     {
       title: 'Application Cashflow',
       image: '/images/projects/cashflow.png',
