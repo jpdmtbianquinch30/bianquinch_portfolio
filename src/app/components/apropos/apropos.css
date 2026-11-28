@@ -93,6 +93,36 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
+.seek {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  max-width: 60ch;
+  padding: 18px 20px;
+  border: 1px solid var(--line-blue);
+  background: linear-gradient(90deg, rgba(37, 99, 255, 0.1), transparent 80%);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--white);
+}
+.seek-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 183, 255, 0.9);
+  transform: translateY(-1px);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.quick .wide {
+  grid-column: 1 / -1;
+}
 .quick dt {
   font-size: 0.78rem;
   color: var(--gray-dark);

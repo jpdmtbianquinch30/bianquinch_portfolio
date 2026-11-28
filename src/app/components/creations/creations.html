@@ -77,35 +77,52 @@
     </div>
   }
 
-  <!-- Services -->
+  <!-- Offres -->
   <div class="block">
-    <h2 class="block-title" reveal>Services</h2>
-    <div class="services">
-      @for (s of services; track s.title; let i = $index) {
-        <article class="service" reveal>
-          <span class="n">0{{ i + 1 }}</span>
-          <h3>{{ s.title }}</h3>
+    <h2 class="block-title" reveal>Offres &amp; services</h2>
+
+    <p class="open-bar" reveal>
+      <span class="open-dot" aria-hidden="true"></span>
+      <strong>Commandes ouvertes</strong>
+      <span>Paiement Wave</span>
+      <span>Appel et WhatsApp · +221 70 767 27 92</span>
+    </p>
+
+    <div class="offers">
+      @for (o of offers; track o.title; let i = $index) {
+        <article class="offer" reveal [revealDelay]="i * 120">
+          <button type="button" class="poster" data-cursor="view" [attr.aria-label]="'Agrandir : ' + o.alt" (click)="openPoster(o)">
+            <img [src]="o.poster" [alt]="o.alt" loading="lazy" decoding="async">
+          </button>
+          <span class="offer-brand">{{ o.brand }}</span>
+          <h3>{{ o.title }}</h3>
+          @if (o.tagline) {
+            <p class="offer-tagline">{{ o.tagline }}</p>
+          }
           <ul>
-            @for (it of s.items; track it) {
-              <li>{{ it }}</li>
+            @for (s of o.services; track s) {
+              <li>{{ s }}</li>
             }
           </ul>
-          <span class="price">{{ s.price }}</span>
+          <p class="offer-price">{{ o.price }}</p>
+          @if (o.priceNote) {
+            <p class="offer-note">{{ o.priceNote }}</p>
+          }
         </article>
       }
     </div>
   </div>
 
-  <!-- Packs -->
+  <!-- Tarifs -->
   <div class="block">
-    <h2 class="block-title" reveal>Packs disponibles</h2>
+    <h2 class="block-title" reveal>Tarifs &amp; packs</h2>
     <div class="packs">
-      @for (p of packs; track p.name) {
+      @for (t of tarifs; track t.name) {
         <div class="pack" reveal>
-          <span class="pack-name">{{ p.name }}</span>
+          <span class="pack-name">{{ t.name }}</span>
           <span class="arrow" aria-hidden="true"></span>
-          <span class="pack-desc">{{ p.desc }}</span>
-          <span class="pack-price">{{ p.price }}</span>
+          <span class="pack-desc">{{ t.desc }}</span>
+          <span class="pack-price">{{ t.price }}</span>
         </div>
       }
     </div>
@@ -131,13 +148,13 @@
       <a href="https://wa.me/221707672792" target="_blank" rel="noopener" class="btn btn--ghost">
         <span class="roll"><span>WhatsApp</span><span aria-hidden="true">WhatsApp</span></span>
       </a>
-      <a href="mailto:peoplechoicesn@gmail.com" class="btn btn--ghost">
+      <a href="mailto:jpdmtbianquinch3003@gmail.com" class="btn btn--ghost">
         <span class="roll"><span>Email</span><span aria-hidden="true">Email</span></span>
       </a>
     </div>
     <p class="final-contacts" reveal [revealDelay]="250">
       <span>+221 70 767 27 92</span>
-      <span>peoplechoicesn&#64;gmail.com</span>
+      <span>jpdmtbianquinch3003&#64;gmail.com</span>
     </p>
   </div>
 </section>

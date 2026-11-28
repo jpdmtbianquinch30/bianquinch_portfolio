@@ -15,8 +15,8 @@
       <span class="line"><span class="text-blue">Compétences</span></span>
     </h1>
     <p class="lead" reveal [revealDelay]="200">
-      Un socle technique large, du back au front, de la base de données au design —
-      et une bonne dose de créativité en plus.
+      Développeur Java et Spring solide en architecture, qui sait aussi concevoir,
+      monter et vendre ce qu'il fabrique.
     </p>
   </header>
 
@@ -32,10 +32,6 @@
     </div>
   </div>
 
-  <figure class="band" reveal="clip">
-    <img src="/images/explorer.png" alt="Compétences et outils explorés" width="1536" height="1024" loading="lazy" decoding="async">
-  </figure>
-
   <div class="groups">
     @for (g of groups; track g.title; let i = $index) {
       <article class="group" reveal>
@@ -43,11 +39,20 @@
           <span class="n">0{{ i + 1 }}</span>
           <h2>{{ g.title }}</h2>
         </div>
-        <ul class="cloud">
-          @for (t of g.tags; track t) {
-            <li>{{ t }}</li>
+        <div class="srows">
+          @for (r of g.rows; track r.tags[0]) {
+            <div class="srow" [class.solo]="!r.label">
+              @if (r.label) {
+                <span class="srow-label">{{ r.label }}</span>
+              }
+              <ul class="cloud">
+                @for (t of r.tags; track t) {
+                  <li>{{ t }}</li>
+                }
+              </ul>
+            </div>
           }
-        </ul>
+        </div>
       </article>
     }
   </div>

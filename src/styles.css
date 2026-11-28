@@ -397,10 +397,11 @@ html.has-cursor [data-cursor] {
   transform: scale(0.94);
   filter: blur(10px);
 }
-/* 1px visible : un élément entièrement rogné n'est jamais "intersectant" pour l'observateur */
+/* Filet vertical de 1px à gauche : un élément entièrement rogné n'est jamais "intersectant" pour
+   l'observateur ; ce filet pleine hauteur déclenche la révélation dès qu'une partie est à l'écran */
 .reveal--clip {
   opacity: 1;
-  clip-path: inset(calc(100% - 1px) 0 0 0);
+  clip-path: inset(0 calc(100% - 1px) 0 0);
 }
 .reveal.is-in {
   opacity: 1;

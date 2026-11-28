@@ -32,7 +32,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: clamp(110px, 15vw, 240px);
+  gap: clamp(90px, 12vw, 190px);
 }
 .project {
   display: grid;
@@ -40,29 +40,38 @@
   column-gap: 24px;
   align-items: center;
 }
+
+/* Affiche portrait : cadre 4/5 — visuel paysage : cadre 16/10 */
 .media {
-  grid-column: 1 / span 7;
+  grid-column: 1 / span 5;
+  grid-row: 1;
   position: relative;
   display: block;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 5;
+}
+.wide .media {
+  grid-column: 1 / span 7;
+  aspect-ratio: 16 / 10;
 }
 .info {
-  grid-column: 9 / -1;
+  grid-column: 7 / -1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 18px;
 }
+.wide .info {
+  grid-column: 9 / -1;
+}
 .project:nth-child(even) .media {
-  grid-column: 6 / -1;
-  grid-row: 1;
+  grid-column: 8 / -1;
 }
 .project:nth-child(even) .info {
-  grid-column: 1 / span 5;
-  grid-row: 1;
+  grid-column: 1 / span 6;
 }
 
-/* Panneau sombre + halo derrière l'affiche */
+/* Panneau sombre : le visuel y est toujours affiché en entier */
 .panel {
   position: absolute;
   inset: 0;
@@ -77,34 +86,19 @@
   opacity: 0.7;
   transition: opacity 0.9s var(--ease-premium), transform 0.9s var(--ease-premium);
 }
-
-/* L'affiche dépasse légèrement du panneau */
-.poster {
+.fit {
   position: absolute;
-  inset: -7% 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.drift {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-}
-.drift img {
-  height: 100%;
-  width: auto;
-  max-width: 76%;
-  object-fit: contain;
-  border-radius: 2px;
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  inset: 6%;
   transition: transform 0.9s var(--ease-premium);
 }
-.wide .drift img {
-  width: 88%;
-  height: auto;
-  max-width: 88%;
+.wide .fit {
+  inset: 5%;
+}
+.fit img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.6));
 }
 
 /* Voile + invitation */
@@ -140,7 +134,7 @@
 }
 
 @media (hover: hover) {
-  .media:hover .drift img {
+  .media:hover .fit {
     transform: scale(1.03) translateY(-6px);
   }
   .media:hover .glow {
@@ -259,20 +253,17 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 44px;
+    gap: 40px;
   }
-  .media {
+  .media,
+  .wide .media {
     width: 100%;
-    aspect-ratio: 5 / 4;
   }
-  .project:nth-child(even) .media,
-  .project:nth-child(even) .info {
-    grid-column: auto;
-  }
-}
-@media (max-width: 560px) {
   .media {
-    aspect-ratio: 1 / 1;
+    max-width: 520px;
+  }
+  .wide .media {
+    max-width: none;
   }
 }
 /* Sans survol possible (tactile) : l'invitation reste visible */

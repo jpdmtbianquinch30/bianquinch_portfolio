@@ -11,7 +11,7 @@ import { CountUp } from '../../shared/count-up';
 })
 export class Hero {
   /** Technologies du bandeau (reprises de la section Compétences) */
-  readonly stack = ['Java', 'Spring Boot', 'Laravel', 'Angular', 'React', 'Flutter', 'PostgreSQL', 'Docker', 'Figma', 'After Effects'];
+  readonly stack = ['Java', 'Spring Boot', 'Laravel', 'Angular', 'PostgreSQL', 'Docker', 'Python', 'n8n', 'CapCut', 'Canva'];
 
   /** Projets mis en avant (extraits de la page Projets) */
   readonly featured = [
@@ -21,10 +21,10 @@ export class Hero {
   ];
 
   readonly services = [
-    { title: 'Développement Web', items: 'Sites vitrines · E-commerce · Landing pages · Dashboards' },
-    { title: 'Montage Vidéo', items: 'TikTok · Reels · YouTube Shorts · Vidéos événementielles' },
-    { title: 'Design Graphique', items: 'Logos · Affiches · Flyers · Identité · Posts réseaux' },
-    { title: 'Documents Pro', items: 'CV · Lettre · Portfolio · PowerPoint · Mise en page' },
+    { title: 'Développement Web', items: 'Sites vitrines · E-commerce · Portfolios · Landing pages · Refonte · Maintenance' },
+    { title: 'Montage Vidéo', items: 'TikTok · Reels · YouTube · Vidéos publicitaires · Publicités pour boutiques' },
+    { title: 'Design Graphique', items: 'Logos · Affiches · Flyers · Miniatures YouTube · Visuels' },
+    { title: 'Bureautique & CV', items: 'CV et lettres · Word / PDF · Installation PC · Rapports et mémoires' },
   ];
 
   private readonly zone = inject(NgZone);

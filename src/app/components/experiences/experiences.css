@@ -96,6 +96,10 @@
   gap: 10px 48px;
   max-width: 900px;
 }
+.job ul.long {
+  grid-template-columns: 1fr;
+  max-width: 820px;
+}
 .job li {
   position: relative;
   padding-left: 22px;

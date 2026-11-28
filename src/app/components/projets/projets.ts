@@ -42,8 +42,11 @@ export class Projets {
       desc: 'Application mobile e-commerce pour le marché sénégalais.',
       tags: ['Laravel', 'Angular', 'PostgreSQL', 'Docker'],
       features: [
+        'Plateforme de social commerce : mise en relation d\'acheteurs, vendeurs et prestataires de services',
         'Paiement Wave / Orange Money',
         'Messagerie in-app · Notifications push',
+        'Publication et découverte de contenus · communication entre utilisateurs',
+        'Conception du backend et des API · intégration de l\'interface web',
         'Dashboard admin',
       ],
       links: [{ label: 'GitHub (test disponible)', url: 'https://github.com/jpdmtbianquinch30/QUINCH' }],
@@ -61,6 +64,7 @@ export class Projets {
         'Compte à rebours · Feedback visuel en temps réel',
         'Classement des scores · Groupes d\'apprenants',
         'Sécurité JWT',
+        'Rôle : Scrum Master · assurance qualité et tests des fonctionnalités',
       ],
       links: [
         { label: 'GitHub', url: 'https://github.com/jpdmtbianquinch30/QuizProjet' },
@@ -88,6 +92,8 @@ export class Projets {
       tags: ['Laravel', 'Angular', 'PostgreSQL', 'Docker'],
       features: [
         'Gestion des disponibilités · Réservation en ligne',
+        'API REST · interfaces pour les clients et les administrateurs',
+        'Gestion des utilisateurs, des photos, des chambres et suivi des réservations',
         'Interface admin complète',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/jpdmtbianquinch30/Hotel' }],
@@ -135,7 +141,7 @@ export class Projets {
       tags: ['PHP', 'MySQL'],
       links: [
         { label: 'GitHub', url: 'https://github.com/jpdmtbianquinch30/passyBeauty' },
-        { label: 'Site non disponible pour le moment', url: 'images/projects/passybeauty.png' },
+        { label: 'Site non disponible pour le moment', url: '#' },
         { label: 'Video Demo', url: 'videos/VidPassyshop.mp4' },
       ],
     },

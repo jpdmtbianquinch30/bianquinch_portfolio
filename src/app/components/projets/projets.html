@@ -14,9 +14,6 @@
     </p>
   </header>
 
-  <figure class="band" reveal="clip">
-    <img src="/images/Projets.png" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-  </figure>
 
   <div class="list">
     @for (p of projects; track p.title; let i = $index) {
@@ -28,10 +25,10 @@
           [attr.href]="mainUrl(p)"
           [attr.data-cursor]="mainUrl(p) ? 'view' : null"
           [attr.aria-label]="'Voir le projet ' + p.title">
-          <span class="panel" reveal="clip"><span class="glow"></span></span>
-          <span class="poster" reveal="up" [revealDelay]="180">
-            <span class="drift parallax">
-              <img [src]="p.image" [alt]="'Visuel du projet ' + p.title" loading="lazy" decoding="async">
+          <span class="panel" reveal="clip">
+            <span class="glow"></span>
+            <span class="fit">
+              <img class="zoom" [src]="p.image" [alt]="'Visuel du projet ' + p.title" loading="lazy" decoding="async">
             </span>
           </span>
           <span class="veil"></span>

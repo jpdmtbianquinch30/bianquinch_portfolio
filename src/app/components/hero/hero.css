@@ -147,6 +147,29 @@
   margin-top: clamp(28px, 4.5vh, 44px);
 }
 
+.status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(20px, 3vh, 32px);
+  font-size: 0.88rem;
+  color: var(--gray);
+}
+.status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 183, 255, 0.9);
+  animation: blink 2.4s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 /* ---------- Visuel ---------- */
 .visual {
   grid-column: 9 / -1;

@@ -112,10 +112,30 @@
 .cloud {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 26px;
+  gap: 2px 24px;
+}
+.srows {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.srow {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.26fr) minmax(0, 1fr);
+  gap: 6px 24px;
+  align-items: baseline;
+}
+.srow.solo {
+  grid-template-columns: 1fr;
+}
+.srow-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray-dark);
 }
 .cloud li {
-  font: 500 clamp(1.05rem, 1.7vw, 1.5rem) / 1.5 var(--font-display);
+  font: 500 clamp(1rem, 1.5vw, 1.3rem) / 1.5 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--gray);
   cursor: default;
@@ -131,6 +151,9 @@
 
 @media (max-width: 800px) {
   .group {
+    grid-template-columns: 1fr;
+  }
+  .srow {
     grid-template-columns: 1fr;
   }
   .orbit {
