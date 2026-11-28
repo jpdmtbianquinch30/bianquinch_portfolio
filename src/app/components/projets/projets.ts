@@ -135,6 +135,21 @@ export class Projets {
     },
   ],
 },
+{
+  title: 'École de musique St Ephrem',
+  image: '/images/projects/stephrem.png',
+  badge: 'Site web',
+  badgeType: 'live',
+  desc: 'Site web institutionnel pour une école de musique chrétienne proposant des cours de piano, guitare et batterie.',
+  tags: ['Site vitrine', 'Éducation', 'Responsive'],
+  features: [
+    'Présentation de l’école et de ses activités',
+    'Découverte des instruments enseignés',
+    'Informations sur les tarifs et inscriptions',
+    'FAQ et espace de contact',
+    'Intégration de WhatsApp',
+  ],
+},
     {
       title: 'Application Cashflow',
       image: '/images/projects/cashflow.png',
