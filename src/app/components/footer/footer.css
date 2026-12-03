@@ -24,22 +24,16 @@
 .footer-mark {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   justify-self: start;
-  font: 700 1.05rem/1 var(--font-display);
-  letter-spacing: 0.04em;
-  color: var(--white);
 }
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--blue-light);
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+.footer-mark img {
+  display: block;
+  width: auto;
+  height: 26px;
   transition: transform 0.6s var(--ease-premium);
 }
-.footer-mark:hover .dot {
-  transform: scale(1.8);
+.footer-mark:hover img {
+  transform: scale(1.06);
 }
 
 .footer-copy {

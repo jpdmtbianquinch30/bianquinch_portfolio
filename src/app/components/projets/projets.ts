@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Reveal } from '../../shared/reveal';
+import { frameRatio } from '../../shared/frame-ratio';
 
 interface ProjectLink {
   label: string;
@@ -26,6 +27,8 @@ interface Project {
   styleUrl: './projets.css',
 })
 export class Projets {
+  readonly frameRatio = frameRatio;
+
 
   /** Premier lien exploitable du projet (les liens indisponibles '#' sont ignorés) */
   mainUrl(p: Project): string | null {
@@ -107,9 +110,11 @@ export class Projets {
       tags: ['HTML', 'CSS', 'JavaScript'],
       features: [
         'Développement web · Montage vidéo · Design graphique',
-        '14 000+ abonnés TikTok · 126 000+ likes',
+        '18 000+ abonnés TikTok · 182 700+ likes',
       ],
       links: [
+        { label: 'GitHub', url: 'https://github.com/jpdmtbianquinch30/fxlip' },
+        { label: 'TikTok', url: 'https://www.tiktok.com/@fxlip_3003' },
         { label: 'Visiter le site', url: 'https://jpdmtbianquinch30.github.io/fxlip/' },
       ],
     },

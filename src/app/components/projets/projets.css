@@ -88,11 +88,11 @@
 }
 .fit {
   position: absolute;
-  inset: 6%;
+  inset: 4%;
   transition: transform 0.9s var(--ease-premium);
 }
 .wide .fit {
-  inset: 5%;
+  inset: 3%;
 }
 .fit img {
   width: 100%;

@@ -445,14 +445,14 @@
 }
 .panel img {
   position: relative;
-  max-width: 78%;
-  max-height: 86%;
+  max-width: 94%;
+  max-height: 94%;
   object-fit: contain;
   box-shadow: 0 30px 70px -30px #000;
   transition: transform 0.9s var(--ease-premium);
 }
 .panel img.wide {
-  max-width: 90%;
+  max-width: 96%;
 }
 .card-title {
   font: 600 clamp(1.4rem, 2.2vw, 2rem) / 1.1 var(--font-display);
@@ -566,7 +566,7 @@
     grid-template-columns: 1fr;
   }
   .panel {
-    aspect-ratio: 5 / 4;
+    aspect-ratio: var(--r, 0.8);
   }
   .row {
     grid-template-columns: 1fr auto;

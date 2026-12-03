@@ -20,6 +20,7 @@
       <article class="project" [class.wide]="p.wide">
         <a
           class="media"
+          [style.aspect-ratio]="frameRatio(p.image)"
           target="_blank"
           rel="noopener"
           [attr.href]="mainUrl(p)"

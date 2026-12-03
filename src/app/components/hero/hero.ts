@@ -2,6 +2,7 @@ import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject } fr
 import { RouterLink } from '@angular/router';
 import { Reveal } from '../../shared/reveal';
 import { CountUp } from '../../shared/count-up';
+import { frameRatio } from '../../shared/frame-ratio';
 
 @Component({
   selector: 'app-hero',
@@ -10,6 +11,8 @@ import { CountUp } from '../../shared/count-up';
   styleUrl: './hero.css',
 })
 export class Hero {
+  readonly frameRatio = frameRatio;
+
   /** Technologies du bandeau (reprises de la section Compétences) */
   readonly stack = ['Java', 'Spring Boot', 'Laravel', 'Angular', 'PostgreSQL', 'Docker', 'Python', 'n8n', 'CapCut', 'Canva'];
 
