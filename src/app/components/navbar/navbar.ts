@@ -27,6 +27,7 @@ export class Navbar {
     { path: '/experiences', label: 'Expériences' },
     { path: '/projets', label: 'Projets' },
     { path: '/creations', label: 'Créations' },
+    { path: '/services', label: 'Services & Offres' },
     { path: '/explorations', label: 'Explorations' },
   ];
 

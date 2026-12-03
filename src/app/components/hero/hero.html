@@ -151,12 +151,12 @@
         <span class="label" reveal="fade">Services</span>
         <h2 class="big" reveal="lines"><span class="line"><span>Ce que je fais</span></span></h2>
       </div>
-      <a routerLink="/creations" class="arrow-link" reveal>Offres &amp; tarifs <span class="arrow" aria-hidden="true"></span></a>
+      <a routerLink="/services" class="arrow-link" reveal>Offres &amp; tarifs <span class="arrow" aria-hidden="true"></span></a>
     </div>
 
     <div class="rows">
       @for (s of services; track s.title; let i = $index) {
-        <a routerLink="/creations" class="row" reveal>
+        <a routerLink="/services" class="row" reveal>
           <span class="n">0{{ i + 1 }}</span>
           <h3>{{ s.title }}</h3>
           <p>{{ s.items }}</p>

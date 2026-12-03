@@ -220,170 +220,6 @@
   }
 }
 
-/* ---------- Offres (affiches) ---------- */
-.open-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 28px;
-  margin: -16px 0 clamp(28px, 4vw, 48px);
-  color: var(--gray);
-}
-.open-bar strong {
-  color: var(--white);
-  font-weight: 500;
-}
-.open-dot {
-  width: 8px;
-  height: 8px;
-  margin-right: -14px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 12px rgba(0, 183, 255, 0.9);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.offers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 3vw, 48px);
-  align-items: start;
-}
-.offer {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.poster {
-  position: relative;
-  display: block;
-  aspect-ratio: 9 / 16;
-  margin-bottom: 8px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--black-soft);
-  transition: border-color 0.7s var(--ease-premium);
-}
-.poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 1s var(--ease-premium);
-}
-.offer-brand {
-  font: 500 0.74rem/1 var(--font-body);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--blue-light);
-}
-.offer h3 {
-  font: 600 clamp(1.4rem, 2.2vw, 2rem) / 1.1 var(--font-display);
-  letter-spacing: -0.04em;
-}
-.offer-tagline {
-  color: var(--gray);
-  line-height: 1.55;
-}
-.offer ul {
-  display: grid;
-  gap: 8px;
-}
-.offer li {
-  position: relative;
-  padding-left: 22px;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--gray);
-}
-.offer li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.8em;
-  width: 10px;
-  height: 1px;
-  background: var(--blue-light);
-}
-.offer-price {
-  margin-top: 8px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font: 600 clamp(1.4rem, 2.2vw, 2rem) / 1.1 var(--font-display);
-  letter-spacing: -0.04em;
-}
-.offer-note {
-  margin-top: -6px;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--gray-dark);
-}
-@media (hover: hover) {
-  .poster:hover {
-    border-color: var(--line-blue);
-  }
-  .poster:hover img {
-    transform: scale(1.03);
-  }
-}
-
-/* ---------- Tarifs : lignes éditoriales ---------- */
-.packs {
-  display: flex;
-  flex-direction: column;
-}
-.pack {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(180px, 0.9fr) auto minmax(0, 1.2fr) auto;
-  align-items: center;
-  gap: 12px 24px;
-  padding: clamp(18px, 2vw, 26px) 0;
-  border-top: 1px solid var(--line);
-  isolation: isolate;
-}
-.pack:last-child {
-  border-bottom: 1px solid var(--line);
-}
-/* Balayage bleu au survol */
-.pack::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(37, 99, 255, 0.1), transparent 70%);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.9s var(--ease-premium);
-}
-.pack-name {
-  font: 600 clamp(1.1rem, 1.8vw, 1.5rem) / 1.2 var(--font-display);
-  letter-spacing: -0.03em;
-}
-.pack .arrow {
-  color: var(--gray-dark);
-}
-.pack-desc {
-  color: var(--gray);
-}
-.pack-price {
-  font: 500 clamp(1rem, 1.5vw, 1.3rem) / 1.2 var(--font-display);
-  white-space: nowrap;
-}
-@media (hover: hover) {
-  .pack:hover::before {
-    transform: scaleX(1);
-  }
-  .pack:hover .arrow {
-    color: var(--blue-light);
-    transform: translateX(8px);
-  }
-}
-
 /* ---------- Réseaux & CTA final ---------- */
 .socials {
   display: flex;
@@ -421,10 +257,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: clamp(150px, 34vw, 340px);
   }
-  .offers {
-    grid-template-columns: 1fr;
-    max-width: 560px;
-  }
   .tile,
   .tile:nth-child(n) {
     grid-column: span 1;
@@ -432,20 +264,6 @@
   }
   .tile:nth-child(5n + 1) {
     grid-column: span 2;
-  }
-  .pack {
-    grid-template-columns: 1fr auto;
-  }
-  .pack .arrow {
-    display: none;
-  }
-  .pack-desc {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .pack-price {
-    grid-column: 2;
-    grid-row: 1 / span 2;
   }
 }
 @media (max-width: 640px) {
