@@ -113,8 +113,6 @@ export class Projets {
         '18 000+ abonnés TikTok · 182 700+ likes',
       ],
       links: [
-        { label: 'GitHub', url: 'https://github.com/jpdmtbianquinch30/fxlip' },
-        { label: 'TikTok', url: 'https://www.tiktok.com/@fxlip_3003' },
         { label: 'Visiter le site', url: 'https://jpdmtbianquinch30.github.io/fxlip/' },
       ],
     },
